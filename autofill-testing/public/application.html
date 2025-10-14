@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>Application Form</title></head>
+<body>
+  <h2>Application Form (Autofill)</h2>
+  <form id="appForm">
+    <input type="text" id="firstName" placeholder="Name"><br>
+    <input type="text" id="surname" placeholder="Surname"><br>
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="text" id="address" placeholder="Address"><br>
+    <input type="text" id="phone" placeholder="Phone"><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+<script>
+window.onload = function() {
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+    return;
+  }
+
+  // Autofill fields
+  document.getElementById("firstName").value = user.firstName || "";
+  document.getElementById("surname").value = user.surname || "";
+  document.getElementById("email").value = user.email || "";
+  document.getElementById("phone").value = user.phone || "";
+  document.getElementById("address").value = user.address || "";
+};
+
+// Handle form submission
+document.getElementById("appForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("Form submitted successfully!");
+
+  // Clear stored user data if you want
+  localStorage.removeItem("user");
+
+  // Redirect to login page
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>
